@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #0a66c2;
+    --color-primary-hover: #004182;
+    --color-primary-light: #d0e8ff;
+    --color-primary-bg: #eef3f8;
+    --color-bg-primary: #ffffff;
+    --color-bg-secondary: #f3f2ef;
+    --color-bg-card: #ffffff;
+    --color-text-primary: #191919;
+    --color-text-secondary: #666666;
+    --color-text-muted: #999999;
+    --color-border: #e0e0e0;
+    --color-border-light: #f0f0f0;
+    --color-success: #057642;
+    --color-warning: #b24020;
+    --color-error: #cc1016;
+    --shadow-card: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-card-hover: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.12);
+    --radius-card: 8px;
+    --radius-button: 24px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-linkedin-gray-10 text-linkedin-black font-sans;
+    min-height: 100vh;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-linkedin-gray-30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-linkedin-gray-50;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-linkedin-white rounded-card;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-hover {
+    @apply transition-shadow duration-200;
+  }
+
+  .card-hover:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-2 text-sm font-semibold
+           text-white bg-linkedin-blue rounded-full
+           hover:bg-linkedin-blue-hover active:bg-linkedin-blue-hover
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-colors duration-150;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-2 text-sm font-semibold
+           text-linkedin-blue border border-linkedin-blue rounded-full
+           hover:bg-linkedin-blue-bg hover:border-linkedin-blue-hover
+           active:bg-linkedin-blue-light
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-colors duration-150;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium
+           text-linkedin-gray-70 rounded-md
+           hover:bg-linkedin-gray-10 active:bg-linkedin-gray-20
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-colors duration-150;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 text-sm border border-linkedin-gray-20 rounded-md
+           bg-linkedin-white text-linkedin-black
+           placeholder:text-linkedin-gray-50
+           focus:outline-none focus:ring-2 focus:ring-linkedin-blue focus:border-transparent
+           disabled:bg-linkedin-gray-10 disabled:cursor-not-allowed
+           transition-all duration-150;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-md
+           text-linkedin-gray-70 hover:bg-linkedin-gray-10 hover:text-linkedin-black
+           transition-colors duration-150;
+  }
+
+  .sidebar-link-active {
+    @apply bg-linkedin-blue-bg text-linkedin-blue font-semibold;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 text-xs font-medium rounded-full;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-linkedin-black;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-linkedin-gray-70;
+  }
+
+  /* Skeleton loading animation */
+  .skeleton {
+    @apply bg-linkedin-gray-20 rounded animate-pulse;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
